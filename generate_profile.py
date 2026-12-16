@@ -89,7 +89,9 @@ def fetch_graphql():
 def build_red_pixel_avatar_rects(avatar_url, x0=36, y0=20, grid=28, cell=7, gap=1):
     """Convert Emad's real GitHub avatar into a red pixel-art mosaic just like the video."""
     try:
-        req = urllib.request.Request(avatar_url, headers={"User-Agent": "Mozilla/5.0"})
+        sep = "&" if "?" in avatar_url else "?"
+        fresh_url = f"{avatar_url}{sep}t={int(datetime.now(timezone.utc).timestamp())}"
+        req = urllib.request.Request(fresh_url, headers={"User-Agent": "Mozilla/5.0", "Cache-Control": "no-cache"})
         with urllib.request.urlopen(req, timeout=15) as resp:
             raw = resp.read()
         im = Image.open(io.BytesIO(raw)).convert("L")
@@ -221,7 +223,7 @@ def render_tech_icon(key, x, y):
 def build_hero_about_svg(user):
     avatar_url = user.get("avatarUrl") or f"https://avatars.githubusercontent.com/{USERNAME}"
     avatar_mosaic = build_red_pixel_avatar_rects(avatar_url, x0=44, y0=20, grid=26, cell=6, gap=1)
-    pixel_name = draw_pixel_word("EMAD", x0=310, y0=30, cell=11, gap=2)
+    pixel_name = draw_pixel_word("EMAD CODER", x0=310, y0=42, cell=8, gap=1.5)
 
     commits = [
         ("0c7cb47", "(HEAD -> main) ", "shipping SmartServicesBot & automated digital stores", "today"),

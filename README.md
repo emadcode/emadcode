@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./hero-about.svg?v=3" alt="Emad Coder Hero & About" width="100%" />
+<img src="./hero-about.svg?v=4" alt="Emad Coder Hero & About" width="100%" />
 
 <img src="./stack-stats.svg?v=3" alt="Emad Coder Tech Stack, Stats & Streak" width="100%" />
 
