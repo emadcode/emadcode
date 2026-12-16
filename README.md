@@ -1,14 +1,21 @@
 <div align="center">
 
-<img src="./profile-dashboard.svg" alt="Emad Coder GitHub Dashboard" width="100%" />
+<img src="./hero-about.svg" alt="Emad Coder Hero & About" width="100%" />
 
-<br/><br/>
+<img src="./stack-stats.svg" alt="Emad Coder Tech Stack, Stats & Streak" width="100%" />
+
+<img src="./projects-footer.svg" alt="Emad Coder Projects & Terminal" width="100%" />
+
+<br/>
 
 <a href="https://www.instagram.com/emadabdelhailm1/">
-  <img src="https://img.shields.io/badge/Instagram-@emadabdelhailm1-ef4444?style=for-the-badge&logo=instagram&logoColor=white&labelColor=0a0a0a" alt="Instagram" />
+  <img src="https://img.shields.io/badge/Instagram-@emadabdelhailm1-ef4444?style=for-the-badge&logo=instagram&logoColor=white&labelColor=050505" alt="Instagram" />
+</a>
+<a href="https://github.com/emadcode">
+  <img src="https://img.shields.io/badge/GitHub-@emadcode-dc2626?style=for-the-badge&logo=github&logoColor=white&labelColor=050505" alt="GitHub" />
 </a>
 <a href="https://www.linkedin.com/in/emad-abdel-halim-">
-  <img src="https://img.shields.io/badge/LinkedIn-Emad_Abdel_Halim-dc2626?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=0a0a0a" alt="LinkedIn" />
+  <img src="https://img.shields.io/badge/LinkedIn-Emad_Abdel_Halim-991b1b?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=050505" alt="LinkedIn" />
 </a>
 
 </div>

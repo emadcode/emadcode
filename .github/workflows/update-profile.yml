@@ -16,16 +16,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Generate Profile Dashboard SVG
+      - name: Install Pillow
+        run: pip install pillow
+      - name: Generate Profile Dashboard SVGs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_USERNAME: emadcode
         run: python generate_profile.py
-      - name: Commit & Push Updated SVG
+      - name: Commit & Push Updated SVGs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add profile-dashboard.svg
+          git add hero-about.svg stack-stats.svg projects-footer.svg
           if ! git diff --cached --quiet; then
             git commit -m "chore: refresh GitHub profile dashboard"
             git push

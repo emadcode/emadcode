@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420">
+<defs><style>.px{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;}@keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.4}}.blink{animation:pulseDot 2s ease-in-out infinite}</style></defs>
+<rect width="960" height="420" fill="#000000"/>
+<rect x="36" y="14" width="9" height="9" rx="1.5" fill="#ef4444" class="blink"/>
+<text x="52" y="23" class="px" fill="#e4e4e7" font-size="14" font-weight="700">projects</text>
+<text x="130" y="23" class="px" fill="#52525b" font-size="12">gh repo list --pinned</text>
+<rect x="36" y="44" width="436" height="110" rx="8" fill="#050505" stroke="#18181b" stroke-width="1"/>
+<text x="54" y="72" class="px" fill="#ef4444" font-size="15" font-weight="700">link-tree</text>
+<text x="225" y="72" class="px" fill="#52525b" font-size="10">Public</text>
+<rect x="416" y="62" width="7" height="7" rx="1" fill="#7f1d1d"/>
+<rect x="426" y="62" width="7" height="7" rx="1" fill="#7f1d1d"/>
+<rect x="436" y="62" width="7" height="7" rx="1" fill="#ef4444"/>
+<rect x="446" y="62" width="7" height="7" rx="1" fill="#ef4444"/>
+<text x="54" y="98" class="px" fill="#a1a1aa" font-size="12">link-tree </text>
+<circle cx="58" cy="130" r="4.5" fill="#ef4444"/>
+<text x="70" y="134" class="px" fill="#e4e4e7" font-size="11.5">HTML</text>
+<text x="454" y="134" text-anchor="end" class="px" fill="#71717a" font-size="11">★ 3</text>
+<rect x="488" y="44" width="436" height="110" rx="8" fill="#050505" stroke="#18181b" stroke-width="1"/>
+<text x="506" y="72" class="px" fill="#ef4444" font-size="15" font-weight="700">java-script-code</text>
+<text x="719" y="72" class="px" fill="#52525b" font-size="10">Public</text>
+<rect x="868" y="62" width="7" height="7" rx="1" fill="#7f1d1d"/>
+<rect x="878" y="62" width="7" height="7" rx="1" fill="#7f1d1d"/>
+<rect x="888" y="62" width="7" height="7" rx="1" fill="#ef4444"/>
+<rect x="898" y="62" width="7" height="7" rx="1" fill="#ef4444"/>
+<text x="506" y="98" class="px" fill="#a1a1aa" font-size="12">java Script </text>
+<circle cx="510" cy="130" r="4.5" fill="#ef4444"/>
+<text x="522" y="134" class="px" fill="#e4e4e7" font-size="11.5">JavaScript</text>
+<text x="906" y="134" text-anchor="end" class="px" fill="#71717a" font-size="11">★ 3</text>
+<rect x="36" y="168" width="436" height="110" rx="8" fill="#050505" stroke="#18181b" stroke-width="1"/>
+<text x="54" y="196" class="px" fill="#ef4444" font-size="15" font-weight="700">project-chat-gpt</text>
+<text x="267" y="196" class="px" fill="#52525b" font-size="10">Public</text>
+<rect x="416" y="186" width="7" height="7" rx="1" fill="#7f1d1d"/>
+<rect x="426" y="186" width="7" height="7" rx="1" fill="#7f1d1d"/>
+<rect x="436" y="186" width="7" height="7" rx="1" fill="#ef4444"/>
+<rect x="446" y="186" width="7" height="7" rx="1" fill="#ef4444"/>
+<text x="54" y="222" class="px" fill="#a1a1aa" font-size="12">project-chat-gpt1</text>
+<circle cx="58" cy="254" r="4.5" fill="#ef4444"/>
+<text x="70" y="258" class="px" fill="#e4e4e7" font-size="11.5">JavaScript</text>
+<text x="454" y="258" text-anchor="end" class="px" fill="#71717a" font-size="11">★ 3</text>
+<rect x="488" y="168" width="436" height="110" rx="8" fill="#050505" stroke="#18181b" stroke-width="1"/>
+<text x="506" y="196" class="px" fill="#ef4444" font-size="15" font-weight="700">Apple-keyboard</text>
+<text x="707" y="196" class="px" fill="#52525b" font-size="10">Public</text>
+<rect x="868" y="186" width="7" height="7" rx="1" fill="#7f1d1d"/>
+<rect x="878" y="186" width="7" height="7" rx="1" fill="#7f1d1d"/>
+<rect x="888" y="186" width="7" height="7" rx="1" fill="#ef4444"/>
+<rect x="898" y="186" width="7" height="7" rx="1" fill="#ef4444"/>
+<text x="506" y="222" class="px" fill="#a1a1aa" font-size="12">Apple  keyboard</text>
+<circle cx="510" cy="254" r="4.5" fill="#ef4444"/>
+<text x="522" y="258" class="px" fill="#e4e4e7" font-size="11.5">HTML</text>
+<text x="906" y="258" text-anchor="end" class="px" fill="#71717a" font-size="11">★ 2</text>
+<rect x="36" y="304" width="888" height="92" rx="8" fill="#050505" stroke="#18181b" stroke-width="1"/>
+<text x="54" y="330" class="px" fill="#ef4444" font-size="13" font-weight="700">$ <tspan fill="#e4e4e7">git push origin main</tspan></text>
+<text x="54" y="352" class="px" fill="#71717a" font-size="12">Writing objects: 100% (318/318), done.</text>
+<rect x="54" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
+<rect x="71" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
+<rect x="88" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
+<rect x="105" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
+<rect x="122" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
+<rect x="139" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
+<rect x="156" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
+<rect x="173" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
+<rect x="190" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
+<rect x="207" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
+<rect x="224" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
+<rect x="241" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
+<rect x="258" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
+<rect x="275" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
+<rect x="292" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
+<rect x="309" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
+<rect x="326" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
+<rect x="343" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
+<rect x="360" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
+<rect x="377" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
+<rect x="394" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
+<rect x="411" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
+<rect x="428" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
+<rect x="445" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
+<rect x="462" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
+<rect x="479" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
+<rect x="496" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
+<rect x="513" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
+<rect x="530" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
+<rect x="547" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
+<rect x="564" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
+<rect x="581" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
+<rect x="598" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
+<rect x="615" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
+<rect x="632" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
+<rect x="649" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
+<rect x="666" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
+<rect x="683" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
+<rect x="700" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
+<rect x="717" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
+<rect x="734" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
+<rect x="751" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
+<rect x="768" y="366" width="12" height="12" rx="2" fill="#f87171"/>
+<rect x="785" y="366" width="12" height="12" rx="2" fill="#f87171"/>
+<rect x="802" y="366" width="12" height="12" rx="2" fill="#f87171"/>
+<rect x="819" y="366" width="12" height="12" rx="2" fill="#f87171"/>
+<rect x="836" y="366" width="12" height="12" rx="2" fill="#f87171"/>
+<rect x="853" y="366" width="12" height="12" rx="2" fill="#f87171"/>
+<text x="924" y="412" text-anchor="end" class="px" fill="#27272a" font-size="9">Updated 2026-12-16 20:12 UTC</text>
+</svg>
