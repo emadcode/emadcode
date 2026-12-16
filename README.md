@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="./hero-about.svg" alt="Emad Coder Hero & About" width="100%" />
+<img src="./hero-about.svg?v=3" alt="Emad Coder Hero & About" width="100%" />
 
-<img src="./stack-stats.svg" alt="Emad Coder Tech Stack, Stats & Streak" width="100%" />
+<img src="./stack-stats.svg?v=3" alt="Emad Coder Tech Stack, Stats & Streak" width="100%" />
 
-<img src="./projects-footer.svg" alt="Emad Coder Projects & Terminal" width="100%" />
+<img src="./projects-footer.svg?v=3" alt="Emad Coder Projects & Terminal" width="100%" />
 
 <br/>
 

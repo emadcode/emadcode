@@ -116,7 +116,7 @@ def build_red_pixel_avatar_rects(avatar_url, x0=36, y0=20, grid=28, cell=7, gap=
                 rx = x0 + px * (cell + gap)
                 ry = y0 + py * (cell + gap)
                 delay = round(((px + py) % 24) * 0.045 + (lum % 7) * 0.03, 2)
-                rects.append(f'<rect x="{rx}" y="{ry}" width="{cell}" height="{cell}" rx="1.2" fill="{col}" style="opacity:0;animation:pxIn 0.45s ease forwards {delay}s"/>')
+                rects.append(f'<rect x="{rx}" y="{ry}" width="{cell}" height="{cell}" rx="1.2" fill="{col}" style="opacity:0;animation:pxIn 0.45s ease forwards {delay}s, pxShimmer 3.2s ease-in-out infinite {round(delay + 1.0, 2)}s"/>')
         return "\n".join(rects)
     except Exception:
         return ""
@@ -137,7 +137,7 @@ def draw_pixel_word(word, x0, y0, cell=11, gap=2):
                     dly = round(0.25 + (len(rects) % 28) * 0.025, 2)
                     rects.append(
                         f'<rect x="{cur_x + c_i*(cell+gap)}" y="{y0 + r_i*(cell+gap)}" '
-                        f'width="{cell}" height="{cell}" rx="1.5" fill="{col}" style="opacity:0;animation:pxIn 0.4s ease forwards {dly}s"/>'
+                        f'width="{cell}" height="{cell}" rx="1.5" fill="{col}" style="opacity:0;animation:pxIn 0.4s ease forwards {dly}s, pxShimmer 2.8s ease-in-out infinite {round(dly + 0.8, 2)}s"/>'
                     )
         cur_x += 6 * (cell + gap)
     return "\n".join(rects)
@@ -234,7 +234,7 @@ def build_hero_about_svg(user):
     W, H = 960, 495
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
-        '<defs><style>.px{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;}@keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.35}}@keyframes pxIn{0%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}@keyframes drawLine{from{stroke-dashoffset:200}to{stroke-dashoffset:0}}@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}.blink{animation:pulseDot 2s ease-in-out infinite}</style></defs>',
+        '<defs><style>.px{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;}@keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.35}}@keyframes pxIn{0%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}@keyframes pxShimmer{0%,100%{opacity:1}50%{opacity:.55}}@keyframes drawLine{from{stroke-dashoffset:200}to{stroke-dashoffset:0}}@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}.blink{animation:pulseDot 2s ease-in-out infinite}</style></defs>',
         f'<rect width="{W}" height="{H}" fill="#000000"/>',
         avatar_mosaic,
         pixel_name,
@@ -295,7 +295,7 @@ def build_stack_stats_svg(user):
     W, H = 960, 560
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
-        '<defs><style>.px{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;}@keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.35}}@keyframes pxIn{from{opacity:0}to{opacity:1}}@keyframes glowBox{0%,100%{stroke:#f87171;opacity:1}50%{stroke:#ef4444;opacity:.45}}.blink{animation:pulseDot 2s ease-in-out infinite}</style></defs>',
+        '<defs><style>.px{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;}@keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.35}}@keyframes pxIn{from{opacity:0}to{opacity:1}}@keyframes pxWave{0%,100%{opacity:1}50%{opacity:.45}}@keyframes glowBox{0%,100%{stroke:#f87171;opacity:1}50%{stroke:#ef4444;opacity:.45}}.blink{animation:pulseDot 2s ease-in-out infinite}</style></defs>',
         f'<rect width="{W}" height="{H}" fill="#000000"/>',
         '<rect x="30" y="10" width="900" height="122" rx="10" fill="#050505" stroke="#18181b" stroke-width="1"/>',
         '<rect x="50" y="28" width="9" height="9" rx="1.5" fill="#ef4444" class="blink"/>',
@@ -324,7 +324,7 @@ def build_stack_stats_svg(user):
         for s_idx in range(segs):
             sy_pos = bar_base_y - (s_idx + 1) * (seg_h + seg_gap)
             col = "#f87171" if s_idx == segs - 1 else ("#ef4444" if s_idx >= segs - 4 else ("#dc2626" if s_idx >= segs // 2 else "#991b1b"))
-            parts.append(f'<rect x="{bx}" y="{sy_pos}" width="{bar_w}" height="{seg_h}" rx="1.5" fill="{col}" style="opacity:0;animation:pxIn 0.25s ease forwards {round(0.15 + i*0.12 + s_idx*0.05, 2)}s"/>')
+            parts.append(f'<rect x="{bx}" y="{sy_pos}" width="{bar_w}" height="{seg_h}" rx="1.5" fill="{col}" style="opacity:0;animation:pxIn 0.25s ease forwards {round(0.15 + i*0.12 + s_idx*0.05, 2)}s, pxWave 2.6s ease-in-out infinite {round(0.8 + i*0.2 + s_idx*0.08, 2)}s"/>')
         parts.append(f'<text x="{bx + bar_w/2}" y="{bar_base_y + 18}" text-anchor="middle" class="px" fill="#71717a" font-size="12">{esc(label)}</text>')
 
     # ■ languages
@@ -334,7 +334,7 @@ def build_stack_stats_svg(user):
     for idx, col in enumerate(waffle_colors):
         cx = wx0 + (idx % 10) * (cell_sz + cell_gap)
         cy = wy0 + (idx // 10) * (cell_sz + cell_gap)
-        parts.append(f'<rect x="{cx}" y="{cy}" width="{cell_sz}" height="{cell_sz}" rx="1.5" fill="{col}" style="opacity:0;animation:pxIn 0.25s ease forwards {round(0.2 + ((idx%10)+(idx//10))*0.04, 2)}s"/>')
+        parts.append(f'<rect x="{cx}" y="{cy}" width="{cell_sz}" height="{cell_sz}" rx="1.5" fill="{col}" style="opacity:0;animation:pxIn 0.25s ease forwards {round(0.2 + ((idx%10)+(idx//10))*0.04, 2)}s, pxWave 3.4s ease-in-out infinite {round(0.8 + ((idx%10)+(idx//10))*0.07, 2)}s"/>')
     for i, (ln, pct, col) in enumerate(lang_entries):
         ly = 204 + i * 28
         parts.append(f'<rect x="732" y="{ly - 10}" width="10" height="10" rx="1.5" fill="{col}"/>')
