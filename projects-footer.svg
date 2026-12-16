@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420">
-<defs><style>.px{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;}@keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.4}}.blink{animation:pulseDot 2s ease-in-out infinite}</style></defs>
+<defs><style>.px{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;}@keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.35}}@keyframes termBar{0%{opacity:.18}15%,85%{opacity:1}100%{opacity:.18}}.blink{animation:pulseDot 2s ease-in-out infinite}</style></defs>
 <rect width="960" height="420" fill="#000000"/>
 <rect x="36" y="14" width="9" height="9" rx="1.5" fill="#ef4444" class="blink"/>
 <text x="52" y="23" class="px" fill="#e4e4e7" font-size="14" font-weight="700">projects</text>
@@ -50,54 +50,54 @@
 <text x="906" y="258" text-anchor="end" class="px" fill="#71717a" font-size="11">★ 2</text>
 <rect x="36" y="304" width="888" height="92" rx="8" fill="#050505" stroke="#18181b" stroke-width="1"/>
 <text x="54" y="330" class="px" fill="#ef4444" font-size="13" font-weight="700">$ <tspan fill="#e4e4e7">git push origin main</tspan></text>
-<text x="54" y="352" class="px" fill="#71717a" font-size="12">Writing objects: 100% (318/318), done.</text>
-<rect x="54" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
-<rect x="71" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
-<rect x="88" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
-<rect x="105" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
-<rect x="122" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
-<rect x="139" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
-<rect x="156" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
-<rect x="173" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
-<rect x="190" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
-<rect x="207" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
-<rect x="224" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
-<rect x="241" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
-<rect x="258" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
-<rect x="275" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
-<rect x="292" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
-<rect x="309" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
-<rect x="326" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
-<rect x="343" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
-<rect x="360" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
-<rect x="377" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
-<rect x="394" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
-<rect x="411" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
-<rect x="428" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
-<rect x="445" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
-<rect x="462" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
-<rect x="479" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
-<rect x="496" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
-<rect x="513" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
-<rect x="530" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
-<rect x="547" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
-<rect x="564" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
-<rect x="581" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
-<rect x="598" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
-<rect x="615" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
-<rect x="632" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
-<rect x="649" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
-<rect x="666" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
-<rect x="683" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
-<rect x="700" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
-<rect x="717" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
-<rect x="734" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
-<rect x="751" y="366" width="12" height="12" rx="2" fill="#ef4444"/>
-<rect x="768" y="366" width="12" height="12" rx="2" fill="#f87171"/>
-<rect x="785" y="366" width="12" height="12" rx="2" fill="#f87171"/>
-<rect x="802" y="366" width="12" height="12" rx="2" fill="#f87171"/>
-<rect x="819" y="366" width="12" height="12" rx="2" fill="#f87171"/>
-<rect x="836" y="366" width="12" height="12" rx="2" fill="#f87171"/>
-<rect x="853" y="366" width="12" height="12" rx="2" fill="#f87171"/>
-<text x="924" y="412" text-anchor="end" class="px" fill="#27272a" font-size="9">Updated 2026-12-16 20:12 UTC</text>
+<text x="54" y="352" class="px" fill="#71717a" font-size="12">Writing objects: 100% (319/319), done.</text>
+<rect x="54" y="366" width="12" height="12" rx="2" fill="#ef4444" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 0.0s"/>
+<rect x="71" y="366" width="12" height="12" rx="2" fill="#ef4444" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 0.04s"/>
+<rect x="88" y="366" width="12" height="12" rx="2" fill="#ef4444" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 0.09s"/>
+<rect x="105" y="366" width="12" height="12" rx="2" fill="#ef4444" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 0.14s"/>
+<rect x="122" y="366" width="12" height="12" rx="2" fill="#ef4444" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 0.18s"/>
+<rect x="139" y="366" width="12" height="12" rx="2" fill="#ef4444" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 0.22s"/>
+<rect x="156" y="366" width="12" height="12" rx="2" fill="#ef4444" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 0.27s"/>
+<rect x="173" y="366" width="12" height="12" rx="2" fill="#ef4444" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 0.32s"/>
+<rect x="190" y="366" width="12" height="12" rx="2" fill="#ef4444" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 0.36s"/>
+<rect x="207" y="366" width="12" height="12" rx="2" fill="#ef4444" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 0.4s"/>
+<rect x="224" y="366" width="12" height="12" rx="2" fill="#ef4444" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 0.45s"/>
+<rect x="241" y="366" width="12" height="12" rx="2" fill="#ef4444" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 0.49s"/>
+<rect x="258" y="366" width="12" height="12" rx="2" fill="#ef4444" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 0.54s"/>
+<rect x="275" y="366" width="12" height="12" rx="2" fill="#ef4444" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 0.58s"/>
+<rect x="292" y="366" width="12" height="12" rx="2" fill="#ef4444" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 0.63s"/>
+<rect x="309" y="366" width="12" height="12" rx="2" fill="#ef4444" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 0.67s"/>
+<rect x="326" y="366" width="12" height="12" rx="2" fill="#ef4444" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 0.72s"/>
+<rect x="343" y="366" width="12" height="12" rx="2" fill="#ef4444" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 0.77s"/>
+<rect x="360" y="366" width="12" height="12" rx="2" fill="#ef4444" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 0.81s"/>
+<rect x="377" y="366" width="12" height="12" rx="2" fill="#ef4444" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 0.85s"/>
+<rect x="394" y="366" width="12" height="12" rx="2" fill="#ef4444" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 0.9s"/>
+<rect x="411" y="366" width="12" height="12" rx="2" fill="#ef4444" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 0.94s"/>
+<rect x="428" y="366" width="12" height="12" rx="2" fill="#ef4444" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 0.99s"/>
+<rect x="445" y="366" width="12" height="12" rx="2" fill="#ef4444" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 1.03s"/>
+<rect x="462" y="366" width="12" height="12" rx="2" fill="#ef4444" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 1.08s"/>
+<rect x="479" y="366" width="12" height="12" rx="2" fill="#ef4444" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 1.12s"/>
+<rect x="496" y="366" width="12" height="12" rx="2" fill="#ef4444" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 1.17s"/>
+<rect x="513" y="366" width="12" height="12" rx="2" fill="#ef4444" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 1.21s"/>
+<rect x="530" y="366" width="12" height="12" rx="2" fill="#ef4444" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 1.26s"/>
+<rect x="547" y="366" width="12" height="12" rx="2" fill="#ef4444" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 1.3s"/>
+<rect x="564" y="366" width="12" height="12" rx="2" fill="#ef4444" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 1.35s"/>
+<rect x="581" y="366" width="12" height="12" rx="2" fill="#ef4444" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 1.4s"/>
+<rect x="598" y="366" width="12" height="12" rx="2" fill="#ef4444" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 1.44s"/>
+<rect x="615" y="366" width="12" height="12" rx="2" fill="#ef4444" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 1.48s"/>
+<rect x="632" y="366" width="12" height="12" rx="2" fill="#ef4444" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 1.53s"/>
+<rect x="649" y="366" width="12" height="12" rx="2" fill="#ef4444" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 1.57s"/>
+<rect x="666" y="366" width="12" height="12" rx="2" fill="#ef4444" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 1.62s"/>
+<rect x="683" y="366" width="12" height="12" rx="2" fill="#ef4444" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 1.67s"/>
+<rect x="700" y="366" width="12" height="12" rx="2" fill="#ef4444" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 1.71s"/>
+<rect x="717" y="366" width="12" height="12" rx="2" fill="#ef4444" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 1.75s"/>
+<rect x="734" y="366" width="12" height="12" rx="2" fill="#ef4444" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 1.8s"/>
+<rect x="751" y="366" width="12" height="12" rx="2" fill="#ef4444" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 1.84s"/>
+<rect x="768" y="366" width="12" height="12" rx="2" fill="#f87171" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 1.89s"/>
+<rect x="785" y="366" width="12" height="12" rx="2" fill="#f87171" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 1.93s"/>
+<rect x="802" y="366" width="12" height="12" rx="2" fill="#f87171" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 1.98s"/>
+<rect x="819" y="366" width="12" height="12" rx="2" fill="#f87171" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 2.02s"/>
+<rect x="836" y="366" width="12" height="12" rx="2" fill="#f87171" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 2.07s"/>
+<rect x="853" y="366" width="12" height="12" rx="2" fill="#f87171" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite 2.11s"/>
+<text x="924" y="412" text-anchor="end" class="px" fill="#27272a" font-size="9">Updated 2026-12-16 20:14 UTC</text>
 </svg>

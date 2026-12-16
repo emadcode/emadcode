@@ -115,7 +115,8 @@ def build_red_pixel_avatar_rects(avatar_url, x0=36, y0=20, grid=28, cell=7, gap=
                     col = "#fca5a5"
                 rx = x0 + px * (cell + gap)
                 ry = y0 + py * (cell + gap)
-                rects.append(f'<rect x="{rx}" y="{ry}" width="{cell}" height="{cell}" rx="1.2" fill="{col}"/>')
+                delay = round(((px + py) % 24) * 0.045 + (lum % 7) * 0.03, 2)
+                rects.append(f'<rect x="{rx}" y="{ry}" width="{cell}" height="{cell}" rx="1.2" fill="{col}" style="opacity:0;animation:pxIn 0.45s ease forwards {delay}s"/>')
         return "\n".join(rects)
     except Exception:
         return ""
@@ -133,9 +134,10 @@ def draw_pixel_word(word, x0, y0, cell=11, gap=2):
             for c_i, bit in enumerate(row):
                 if bit == "1":
                     col = "#ef4444" if r_i < 5 else "#dc2626"
+                    dly = round(0.25 + (len(rects) % 28) * 0.025, 2)
                     rects.append(
                         f'<rect x="{cur_x + c_i*(cell+gap)}" y="{y0 + r_i*(cell+gap)}" '
-                        f'width="{cell}" height="{cell}" rx="1.5" fill="{col}"/>'
+                        f'width="{cell}" height="{cell}" rx="1.5" fill="{col}" style="opacity:0;animation:pxIn 0.4s ease forwards {dly}s"/>'
                     )
         cur_x += 6 * (cell + gap)
     return "\n".join(rects)
@@ -232,7 +234,7 @@ def build_hero_about_svg(user):
     W, H = 960, 495
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
-        '<defs><style>.px{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;}@keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.4}}.blink{animation:pulseDot 2s ease-in-out infinite}</style></defs>',
+        '<defs><style>.px{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;}@keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.35}}@keyframes pxIn{0%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}@keyframes drawLine{from{stroke-dashoffset:200}to{stroke-dashoffset:0}}@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}.blink{animation:pulseDot 2s ease-in-out infinite}</style></defs>',
         f'<rect width="{W}" height="{H}" fill="#000000"/>',
         avatar_mosaic,
         pixel_name,
@@ -243,13 +245,14 @@ def build_hero_about_svg(user):
         '<rect x="50" y="236" width="9" height="9" rx="1.5" fill="#ef4444" class="blink"/>',
         '<text x="66" y="245" class="px" fill="#e4e4e7" font-size="14" font-weight="700">about</text>',
         '<text x="122" y="245" class="px" fill="#52525b" font-size="12">git log --graph</text>',
-        '<line x1="64" y1="278" x2="64" y2="438" stroke="#dc2626" stroke-width="2.5"/>',
+        '<line x1="64" y1="278" x2="64" y2="438" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="200" style="animation:drawLine 1.1s ease forwards 0.4s;stroke-dashoffset:200"/>',
     ]
 
     for i, (sha, branch, msg, when) in enumerate(commits):
         cy = 282 + i * 38
-        parts.append(f'<rect x="58" y="{cy - 6}" width="12" height="12" rx="2.5" fill="#ef4444"/>')
-        parts.append(f'<text x="86" y="{cy + 4}" class="px" fill="#a1a1aa" font-size="13">{sha} <tspan fill="#ef4444" font-weight="700">{esc(branch)}</tspan><tspan fill="#e4e4e7">{esc(msg)}</tspan></text>')
+        cdly = round(0.55 + i * 0.16, 2)
+        parts.append(f'<rect x="58" y="{cy - 6}" width="12" height="12" rx="2.5" fill="#ef4444" style="opacity:0;animation:pxIn 0.35s ease forwards {cdly}s"/>')
+        parts.append(f'<text x="86" y="{cy + 4}" class="px" fill="#a1a1aa" font-size="13" style="opacity:0;animation:fadeUp 0.4s ease forwards {cdly}s">{sha} <tspan fill="#ef4444" font-weight="700">{esc(branch)}</tspan><tspan fill="#e4e4e7">{esc(msg)}</tspan></text>')
         parts.append(f'<text x="908" y="{cy + 4}" text-anchor="end" class="px" fill="#52525b" font-size="11">{esc(when)}</text>')
 
     parts.append('</svg>')
@@ -292,7 +295,7 @@ def build_stack_stats_svg(user):
     W, H = 960, 560
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
-        '<defs><style>.px{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;}@keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.4}}.blink{animation:pulseDot 2s ease-in-out infinite}</style></defs>',
+        '<defs><style>.px{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;}@keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.35}}@keyframes pxIn{from{opacity:0}to{opacity:1}}@keyframes glowBox{0%,100%{stroke:#f87171;opacity:1}50%{stroke:#ef4444;opacity:.45}}.blink{animation:pulseDot 2s ease-in-out infinite}</style></defs>',
         f'<rect width="{W}" height="{H}" fill="#000000"/>',
         '<rect x="30" y="10" width="900" height="122" rx="10" fill="#050505" stroke="#18181b" stroke-width="1"/>',
         '<rect x="50" y="28" width="9" height="9" rx="1.5" fill="#ef4444" class="blink"/>',
@@ -321,7 +324,7 @@ def build_stack_stats_svg(user):
         for s_idx in range(segs):
             sy_pos = bar_base_y - (s_idx + 1) * (seg_h + seg_gap)
             col = "#f87171" if s_idx == segs - 1 else ("#ef4444" if s_idx >= segs - 4 else ("#dc2626" if s_idx >= segs // 2 else "#991b1b"))
-            parts.append(f'<rect x="{bx}" y="{sy_pos}" width="{bar_w}" height="{seg_h}" rx="1.5" fill="{col}"/>')
+            parts.append(f'<rect x="{bx}" y="{sy_pos}" width="{bar_w}" height="{seg_h}" rx="1.5" fill="{col}" style="opacity:0;animation:pxIn 0.25s ease forwards {round(0.15 + i*0.12 + s_idx*0.05, 2)}s"/>')
         parts.append(f'<text x="{bx + bar_w/2}" y="{bar_base_y + 18}" text-anchor="middle" class="px" fill="#71717a" font-size="12">{esc(label)}</text>')
 
     # ■ languages
@@ -331,7 +334,7 @@ def build_stack_stats_svg(user):
     for idx, col in enumerate(waffle_colors):
         cx = wx0 + (idx % 10) * (cell_sz + cell_gap)
         cy = wy0 + (idx // 10) * (cell_sz + cell_gap)
-        parts.append(f'<rect x="{cx}" y="{cy}" width="{cell_sz}" height="{cell_sz}" rx="1.5" fill="{col}"/>')
+        parts.append(f'<rect x="{cx}" y="{cy}" width="{cell_sz}" height="{cell_sz}" rx="1.5" fill="{col}" style="opacity:0;animation:pxIn 0.25s ease forwards {round(0.2 + ((idx%10)+(idx//10))*0.04, 2)}s"/>')
     for i, (ln, pct, col) in enumerate(lang_entries):
         ly = 204 + i * 28
         parts.append(f'<rect x="732" y="{ly - 10}" width="10" height="10" rx="1.5" fill="{col}"/>')
@@ -366,11 +369,11 @@ def build_stack_stats_svg(user):
             wd = int(d.get("weekday") or 0)
             wy = hm_y0 + wd * (hm_sz + hm_gap)
             c = "#16161a" if cnt == 0 else ("#7f1d1d" if cnt <= 2 else ("#b91c1c" if cnt <= 5 else ("#ef4444" if cnt <= 10 else "#f87171")))
-            parts.append(f'<rect x="{wx}" y="{wy}" width="{hm_sz}" height="{hm_sz}" rx="1.5" fill="{c}"/>')
+            parts.append(f'<rect x="{wx}" y="{wy}" width="{hm_sz}" height="{hm_sz}" rx="1.5" fill="{c}" style="opacity:0;animation:pxIn 0.25s ease forwards {round(0.1 + w_idx*0.025, 2)}s"/>')
 
     if best_week_idx >= offset:
         hw_idx = max(0, min(len(show_weeks) - 5, best_week_idx - offset - 2))
-        parts.append(f'<rect x="{hm_x0 + hw_idx*(hm_sz+hm_gap) - 3}" y="{hm_y0 - 3}" width="{5*(hm_sz+hm_gap)+3}" height="{7*(hm_sz+hm_gap)+3}" rx="3" fill="none" stroke="#f87171" stroke-width="1.5"/>')
+        parts.append(f'<rect x="{hm_x0 + hw_idx*(hm_sz+hm_gap) - 3}" y="{hm_y0 - 3}" width="{5*(hm_sz+hm_gap)+3}" height="{7*(hm_sz+hm_gap)+3}" rx="3" fill="none" stroke="#f87171" stroke-width="1.5" style="animation:glowBox 2s ease-in-out infinite"/>')
 
     parts.append(f'<text x="742" y="450" class="px" fill="#ef4444" font-size="22" font-weight="800">{year_contribs:,}</text>')
     parts.append('<text x="742" y="468" class="px" fill="#71717a" font-size="11">contributions this year</text>')
@@ -388,7 +391,7 @@ def build_projects_footer_svg(user):
     W, H = 960, 420
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
-        '<defs><style>.px{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;}@keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.4}}.blink{animation:pulseDot 2s ease-in-out infinite}</style></defs>',
+        '<defs><style>.px{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;}@keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.35}}@keyframes termBar{0%{opacity:.18}15%,85%{opacity:1}100%{opacity:.18}}.blink{animation:pulseDot 2s ease-in-out infinite}</style></defs>',
         f'<rect width="{W}" height="{H}" fill="#000000"/>',
         '<rect x="36" y="14" width="9" height="9" rx="1.5" fill="#ef4444" class="blink"/>',
         '<text x="52" y="23" class="px" fill="#e4e4e7" font-size="14" font-weight="700">projects</text>',
@@ -423,7 +426,7 @@ def build_projects_footer_svg(user):
     for b_i in range(48):
         bx = 54 + b_i * 17
         bcol = "#ef4444" if b_i < 42 else "#f87171"
-        parts.append(f'<rect x="{bx}" y="366" width="12" height="12" rx="2" fill="{bcol}"/>')
+        parts.append(f'<rect x="{bx}" y="366" width="12" height="12" rx="2" fill="{bcol}" style="opacity:.18;animation:termBar 3.6s ease-in-out infinite {round(b_i*0.045, 2)}s"/>')
 
     parts.append(f'<text x="924" y="412" text-anchor="end" class="px" fill="#27272a" font-size="9">Updated {datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")}</text>')
     parts.append('</svg>')
