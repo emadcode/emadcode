@@ -3,7 +3,7 @@ import json
 import os
 import subprocess
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timezone
 
 USERNAME = os.environ.get("GH_USERNAME", "emadcode")
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
@@ -15,7 +15,6 @@ query($login: String!) {
     login
     bio
     avatarUrl
-    followers { totalCount }
     repositories(first: 100, ownerAffiliations: OWNER, isFork: false) {
       totalCount
       nodes {
@@ -84,31 +83,90 @@ def fetch_avatar_data_uri(url):
 
 
 def compute_streak(weeks):
-    days = []
-    for w in weeks:
-        for d in w.get("contributionDays", []):
-            days.append(d)
+    days = [d for w in weeks for d in w.get("contributionDays", [])]
     days.sort(key=lambda x: x["date"])
     if not days:
-        return 0
+        return 0, set()
     streak = 0
-    # Count backwards from today (allow today=0 if yesterday>0)
+    streak_dates = set()
     idx = len(days) - 1
     if days[idx]["contributionCount"] == 0 and idx > 0 and days[idx - 1]["contributionCount"] > 0:
         idx -= 1
     while idx >= 0 and days[idx]["contributionCount"] > 0:
         streak += 1
+        streak_dates.add(days[idx]["date"])
         idx -= 1
-    return streak
+    # Also find the busiest month/week window to highlight like the video
+    best_week_idx = max(range(len(weeks)), key=lambda i: sum(d.get("contributionCount", 0) for d in weeks[i].get("contributionDays", [])), default=-1)
+    return streak, best_week_idx
 
 
 def esc(s):
     return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
 
 
+def render_tech_icon(key, x, y):
+    """Crisp SVG vector icons matching the video's top tech row."""
+    if key == "JavaScript":
+        return (
+            f'<rect x="{x}" y="{y}" width="38" height="38" rx="4" fill="#f7df1e"/>'
+            f'<text x="{x+34}" y="{y+33}" text-anchor="end" fill="#000" font-family="ui-monospace,monospace" font-size="16" font-weight="900">JS</text>'
+        )
+    if key == "TypeScript":
+        return (
+            f'<rect x="{x}" y="{y}" width="38" height="38" rx="4" fill="#3178c6"/>'
+            f'<text x="{x+34}" y="{y+33}" text-anchor="end" fill="#fff" font-family="ui-monospace,monospace" font-size="16" font-weight="900">TS</text>'
+        )
+    if key == "React":
+        cx, cy = x + 19, y + 19
+        return (
+            f'<ellipse cx="{cx}" cy="{cy}" rx="17" ry="7" fill="none" stroke="#61dafb" stroke-width="2"/>'
+            f'<ellipse cx="{cx}" cy="{cy}" rx="17" ry="7" fill="none" stroke="#61dafb" stroke-width="2" transform="rotate(60 {cx} {cy})"/>'
+            f'<ellipse cx="{cx}" cy="{cy}" rx="17" ry="7" fill="none" stroke="#61dafb" stroke-width="2" transform="rotate(120 {cx} {cy})"/>'
+            f'<circle cx="{cx}" cy="{cy}" r="3.2" fill="#61dafb"/>'
+        )
+    if key == "Next.js":
+        cx, cy = x + 19, y + 19
+        return (
+            f'<circle cx="{cx}" cy="{cy}" r="18" fill="#111" stroke="#fff" stroke-width="1.5"/>'
+            f'<text x="{cx}" y="{cy+6}" text-anchor="middle" fill="#fff" font-family="ui-monospace,monospace" font-size="18" font-weight="800">N</text>'
+        )
+    if key == "Node.js":
+        cx, cy = x + 19, y + 19
+        return (
+            f'<polygon points="{cx},{y+2} {x+35},{y+10} {x+35},{y+28} {cx},{y+36} {x+3},{y+28} {x+3},{y+10}" fill="none" stroke="#68a063" stroke-width="2.5"/>'
+            f'<text x="{cx}" y="{cy+5}" text-anchor="middle" fill="#68a063" font-family="ui-monospace,monospace" font-size="13" font-weight="800">JS</text>'
+        )
+    if key == "Python":
+        return (
+            f'<rect x="{x+4}" y="{y+3}" width="18" height="16" rx="6" fill="#3776ab"/>'
+            f'<rect x="{x+16}" y="{y+19}" width="18" height="16" rx="6" fill="#ffd43b"/>'
+            f'<circle cx="{x+10}" cy="{y+9}" r="2" fill="#fff"/>'
+            f'<circle cx="{x+28}" cy="{y+29}" r="2" fill="#111"/>'
+        )
+    if key == "HTML5":
+        return (
+            f'<polygon points="{x+5},{y+3} {x+33},{y+3} {x+30},{y+32} {x+19},{y+36} {x+8},{y+32}" fill="#e34f26"/>'
+            f'<text x="{x+19}" y="{y+25}" text-anchor="middle" fill="#fff" font-family="ui-monospace,monospace" font-size="15" font-weight="900">5</text>'
+        )
+    if key == "CSS3":
+        return (
+            f'<polygon points="{x+5},{y+3} {x+33},{y+3} {x+30},{y+32} {x+19},{y+36} {x+8},{y+32}" fill="#1572b6"/>'
+            f'<text x="{x+19}" y="{y+25}" text-anchor="middle" fill="#fff" font-family="ui-monospace,monospace" font-size="15" font-weight="900">3</text>'
+        )
+    if key == "Vite":
+        return (
+            f'<polygon points="{x+22},{y+2} {x+8},{y+21} {x+18},{y+21} {x+14},{y+36} {x+31},{y+16} {x+20},{y+16}" fill="#a855f7" stroke="#facc15" stroke-width="1.2"/>'
+        )
+    return (
+        f'<rect x="{x+2}" y="{y+2}" width="34" height="34" rx="8" fill="#18181b" stroke="#3f3f46"/>'
+        f'<text x="{x+19}" y="{y+24}" text-anchor="middle" fill="#fff" font-family="ui-monospace,monospace" font-size="12">{esc(key[:3])}</text>'
+    )
+
+
 def build_svg(user):
     name = user.get("name") or USERNAME
-    bio = user.get("bio") or "Web Developer from Egypt"
+    bio = user.get("bio") or "Web development"
     avatar_uri = fetch_avatar_data_uri(user.get("avatarUrl") or f"https://avatars.githubusercontent.com/{USERNAME}")
 
     repos_nodes = (user.get("repositories") or {}).get("nodes") or []
@@ -122,9 +180,8 @@ def build_svg(user):
     cal = cc.get("contributionCalendar") or {}
     year_contribs = int(cal.get("totalContributions") or 0)
     weeks = cal.get("weeks") or []
-    streak_days = compute_streak(weeks)
+    streak_days, best_week_idx = compute_streak(weeks)
 
-    # Aggregate top 5 languages
     lang_sizes = {}
     for r in repos_nodes:
         for edge in ((r.get("languages") or {}).get("edges") or []):
@@ -134,71 +191,53 @@ def build_svg(user):
                 lang_sizes[lname] = lang_sizes.get(lname, 0) + sz
     tot_sz = sum(lang_sizes.values()) or 1
     top_langs = sorted(lang_sizes.items(), key=lambda x: x[1], reverse=True)[:5]
-    lang_palette = ["#ef4444", "#fca5a5", "#dc2626", "#991b1b", "#52525b"]
+    # Exact video palette: crimson, off-white/rose, dark-red, mid-red, muted gray
+    lang_palette = ["#ef4444", "#f5f5f5", "#dc2626", "#991b1b", "#52525b"]
     lang_entries = []
     for idx, (ln, sz) in enumerate(top_langs):
         pct = round((sz / tot_sz) * 100, 1)
         lang_entries.append((ln, pct, lang_palette[idx % len(lang_palette)]))
 
-    # Build 10x10 waffle grid cells (100 squares)
     waffle_colors = []
-    for ln, pct, col in lang_entries:
+    for _, pct, col in lang_entries:
         cells = max(1, round(pct))
         waffle_colors.extend([col] * cells)
-    waffle_colors = (waffle_colors + ["#18181b"] * 100)[:100]
+    waffle_colors = (waffle_colors + ["#27272a"] * 100)[:100]
 
-    # Tech stack badges (matching Emad's stack)
-    tech_stack = [
-        ("JS", "#eab308", "#000000", "JavaScript"),
-        ("TS", "#3b82f6", "#ffffff", "TypeScript"),
-        ("⚛", "#0ea5e9", "#ffffff", "React"),
-        ("N", "#18181b", "#ffffff", "Next.js"),
-        ("JS", "#22c55e", "#000000", "Node.js"),
-        ("🐍", "#2563eb", "#facc15", "Python"),
-        ("H5", "#f97316", "#ffffff", "HTML5"),
-        ("C3", "#0284c7", "#ffffff", "CSS3"),
-        ("C#", "#7c3aed", "#ffffff", "C#"),
-        ("SQL", "#0891b2", "#ffffff", "MySQL"),
-    ]
+    tech_items = ["JavaScript", "TypeScript", "React", "Next.js", "Node.js", "Python", "HTML5", "CSS3", "Vite"]
 
-    W, H = 960, 620
+    W, H = 960, 610
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{esc(name)} GitHub Stats">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{esc(name)} GitHub Profile">',
         '<defs>',
-        '  <clipPath id="avatarClip"><rect x="34" y="26" width="84" height="84" rx="14"/></clipPath>',
-        '  <filter id="redGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>',
+        '  <clipPath id="avClip"><rect x="36" y="22" width="70" height="70" rx="10"/></clipPath>',
+        '  <style>',
+        '    .px { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }',
+        '    @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }',
+        '    .blink { animation: pulseDot 2.2s ease-in-out infinite; }',
+        '  </style>',
         '</defs>',
-        f'<rect width="{W}" height="{H}" rx="18" fill="#050505" stroke="#27272a" stroke-width="1.5"/>',
+        f'<rect width="{W}" height="{H}" fill="#000000"/>',
     ]
 
-    # Header with Emad's GitHub Avatar + Name + Bio
-    parts.append('<rect x="30" y="22" width="92" height="92" rx="17" fill="#09090b" stroke="#ef4444" stroke-width="2" filter="url(#redGlow)"/>')
+    # Top Profile Header (User's GitHub Avatar + Name)
+    parts.append('<rect x="34" y="20" width="74" height="74" rx="12" fill="#09090b" stroke="#ef4444" stroke-width="2"/>')
     if avatar_uri:
-        parts.append(f'<image href="{avatar_uri}" x="34" y="26" width="84" height="84" clip-path="url(#avatarClip)" preserveAspectRatio="xMidYMid slice"/>')
-    parts.append(f'<text x="142" y="56" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="25" font-weight="700">{esc(name)}</text>')
-    parts.append(f'<text x="142" y="82" fill="#ef4444" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="600">@{esc(USERNAME)}  •  {esc(bio)} 🇪🇬</text>')
-    parts.append('<text x="142" y="104" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">Full-Stack Web Developer  |  Bot &amp; Automation Builder</text>')
+        parts.append(f'<image href="{avatar_uri}" x="36" y="22" width="70" height="70" clip-path="url(#avClip)" preserveAspectRatio="xMidYMid slice"/>')
+    parts.append(f'<text x="126" y="50" class="px" fill="#ffffff" font-size="22" font-weight="700">{esc(name)}</text>')
+    parts.append(f'<text x="126" y="72" class="px" fill="#ef4444" font-size="13" font-weight="600">@{esc(USERNAME)}  •  {esc(bio)}</text>')
+    parts.append('<text x="126" y="90" class="px" fill="#52525b" font-size="11">github.com/' + esc(USERNAME) + '</text>')
 
-    # Top-right badge
-    parts.append('<rect x="748" y="34" width="176" height="32" rx="8" fill="#180808" stroke="#dc2626" stroke-width="1"/>')
-    parts.append(f'<text x="836" y="55" text-anchor="middle" fill="#fca5a5" font-family="ui-monospace, monospace" font-size="12" font-weight="700">● {year_contribs:,} contribs / yr</text>')
+    # Tech Stack Icon Row (matching the video's clean icons)
+    for idx, tname in enumerate(tech_items):
+        tx = 46 + idx * 98
+        ty = 116
+        parts.append(render_tech_icon(tname, tx + 16, ty))
+        parts.append(f'<text x="{tx + 35}" y="{ty + 54}" text-anchor="middle" class="px" fill="#a1a1aa" font-size="11">{esc(tname)}</text>')
 
-    # Tech Stack Icon Row
-    sx = 34
-    sy = 134
-    step_x = 90
-    for idx, (short, bg, fg, lbl) in enumerate(tech_stack):
-        cx = sx + idx * step_x
-        parts.append(f'<rect x="{cx + 18}" y="{sy}" width="38" height="38" rx="8" fill="{bg}" stroke="#27272a" stroke-width="1"/>')
-        parts.append(f'<text x="{cx + 37}" y="{sy + 24}" text-anchor="middle" fill="{fg}" font-family="ui-monospace, monospace" font-size="13" font-weight="800">{esc(short)}</text>')
-        parts.append(f'<text x="{cx + 37}" y="{sy + 54}" text-anchor="middle" fill="#a1a1aa" font-family="ui-monospace, monospace" font-size="11">{esc(lbl)}</text>')
-
-    # Divider
-    parts.append('<line x1="34" y1="205" x2="926" y2="205" stroke="#18181b" stroke-width="1"/>')
-
-    # Left section: ■ stats (Segmented Red Pixel Bar Chart)
-    parts.append('<rect x="34" y="222" width="10" height="10" rx="2" fill="#ef4444"/>')
-    parts.append('<text x="52" y="232" fill="#a1a1aa" font-family="ui-monospace, monospace" font-size="15" font-weight="700">stats</text>')
+    # Left: ■ stats
+    parts.append('<rect x="36" y="206" width="10" height="10" rx="1.5" fill="#ef4444" class="blink"/>')
+    parts.append('<text x="54" y="216" class="px" fill="#a1a1aa" font-size="15" font-weight="700">stats</text>')
 
     stats_items = [
         ("commits", commits_cnt),
@@ -209,67 +248,63 @@ def build_svg(user):
     ]
     max_val = max([v for _, v in stats_items] + [1])
     bar_base_y = 376
-    max_segs = 11
-    seg_h = 9
-    seg_gap = 3
-    bar_w = 54
+    max_segs = 14
+    seg_h = 8
+    seg_gap = 2
+    bar_w = 58
     for i, (label, val) in enumerate(stats_items):
         bx = 44 + i * 94
-        # Logarithmic-friendly ratio so smaller counts like PRs/repos still show 3-5 pixel blocks clearly
         ratio = (val / max_val) ** 0.42 if val > 0 else 0.08
         segs = max(2 if val > 0 else 1, min(max_segs, round(ratio * max_segs)))
         top_y = bar_base_y - segs * (seg_h + seg_gap)
-        parts.append(f'<text x="{bx + bar_w / 2}" y="{top_y - 8}" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="14" font-weight="700">{val:,}</text>')
+        parts.append(f'<text x="{bx + bar_w / 2}" y="{top_y - 8}" text-anchor="middle" class="px" fill="#ffffff" font-size="14" font-weight="700">{val:,}</text>')
         for s_idx in range(segs):
             sy_pos = bar_base_y - (s_idx + 1) * (seg_h + seg_gap)
-            # Top block brightest, bottom darker red
             if s_idx == segs - 1:
                 col = "#f87171"
-            elif s_idx >= segs - 3:
+            elif s_idx >= segs - 4:
                 col = "#ef4444"
             elif s_idx >= segs // 2:
                 col = "#dc2626"
             else:
                 col = "#991b1b"
-            parts.append(f'<rect x="{bx}" y="{sy_pos}" width="{bar_w}" height="{seg_h}" rx="2" fill="{col}"/>')
-        parts.append(f'<text x="{bx + bar_w / 2}" y="{bar_base_y + 18}" text-anchor="middle" fill="#71717a" font-family="ui-monospace, monospace" font-size="12">{esc(label)}</text>')
+            parts.append(f'<rect x="{bx}" y="{sy_pos}" width="{bar_w}" height="{seg_h}" rx="1.5" fill="{col}"/>')
+        parts.append(f'<text x="{bx + bar_w / 2}" y="{bar_base_y + 18}" text-anchor="middle" class="px" fill="#71717a" font-size="12">{esc(label)}</text>')
 
-    # Right section: ■ languages (10x10 Pixel Waffle Grid + Legend)
-    parts.append('<rect x="548" y="222" width="10" height="10" rx="2" fill="#ef4444"/>')
-    parts.append('<text x="566" y="232" fill="#a1a1aa" font-family="ui-monospace, monospace" font-size="15" font-weight="700">languages</text>')
+    # Right: ■ languages (10x10 Pixel Waffle Grid)
+    parts.append('<rect x="556" y="206" width="10" height="10" rx="1.5" fill="#ef4444" class="blink"/>')
+    parts.append('<text x="574" y="216" class="px" fill="#a1a1aa" font-size="15" font-weight="700">languages</text>')
 
-    wx0, wy0 = 548, 250
-    cell_sz, cell_gap = 12, 3
+    wx0, wy0 = 556, 236
+    cell_sz, cell_gap = 13, 3
     for idx, col in enumerate(waffle_colors):
         r_idx = idx // 10
         c_idx = idx % 10
         cx = wx0 + c_idx * (cell_sz + cell_gap)
         cy = wy0 + r_idx * (cell_sz + cell_gap)
-        parts.append(f'<rect x="{cx}" y="{cy}" width="{cell_sz}" height="{cell_sz}" rx="2" fill="{col}"/>')
+        parts.append(f'<rect x="{cx}" y="{cy}" width="{cell_sz}" height="{cell_sz}" rx="1.5" fill="{col}"/>')
 
-    lx = 716
-    ly0 = 264
+    lx = 732
+    ly0 = 252
     for i, (ln, pct, col) in enumerate(lang_entries):
-        ly = ly0 + i * 26
-        parts.append(f'<rect x="{lx}" y="{ly - 10}" width="10" height="10" rx="2" fill="{col}"/>')
-        parts.append(f'<text x="{lx + 18}" y="{ly}" fill="#e4e4e7" font-family="ui-monospace, monospace" font-size="13">{esc(ln)}</text>')
-        parts.append(f'<text x="920" y="{ly}" text-anchor="end" fill="#71717a" font-family="ui-monospace, monospace" font-size="13">{pct:.1f}%</text>')
+        ly = ly0 + i * 28
+        parts.append(f'<rect x="{lx}" y="{ly - 10}" width="10" height="10" rx="1.5" fill="{col}"/>')
+        parts.append(f'<text x="{lx + 18}" y="{ly}" class="px" fill="#e4e4e7" font-size="13">{esc(ln)}</text>')
+        parts.append(f'<text x="924" y="{ly}" text-anchor="end" class="px" fill="#71717a" font-size="13">{pct:.1f}%</text>')
 
-    # Bottom section: ■ streak (Contribution Heatmap)
-    parts.append('<line x1="34" y1="418" x2="926" y2="418" stroke="#18181b" stroke-width="1"/>')
-    parts.append('<rect x="34" y="434" width="10" height="10" rx="2" fill="#ef4444"/>')
-    parts.append('<text x="52" y="444" fill="#a1a1aa" font-family="ui-monospace, monospace" font-size="15" font-weight="700">streak</text>')
+    # Bottom: ■ streak (Heatmap + Glowing Active Week Box)
+    parts.append('<rect x="36" y="428" width="10" height="10" rx="1.5" fill="#ef4444" class="blink"/>')
+    parts.append('<text x="54" y="438" class="px" fill="#a1a1aa" font-size="15" font-weight="700">streak</text>')
 
-    # Day labels
     for d_idx, d_lbl in [(1, "Mon"), (3, "Wed"), (5, "Fri")]:
-        parts.append(f'<text x="34" y="{482 + d_idx * 14}" fill="#52525b" font-family="ui-monospace, monospace" font-size="10">{d_lbl}</text>')
+        parts.append(f'<text x="36" y="{480 + d_idx * 14}" class="px" fill="#52525b" font-size="10">{d_lbl}</text>')
 
-    # Contribution weeks (last 48 weeks to fit cleanly next to summary)
-    show_weeks = weeks[-48:] if len(weeks) > 48 else weeks
-    hm_x0, hm_y0 = 68, 472
+    show_weeks = weeks[-46:] if len(weeks) > 46 else weeks
+    hm_x0, hm_y0 = 70, 470
     hm_sz, hm_gap = 11, 3
     seen_months = set()
     month_names = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    offset = max(0, len(weeks) - len(show_weeks))
     for w_idx, w in enumerate(show_weeks):
         wx = hm_x0 + w_idx * (hm_sz + hm_gap)
         days = w.get("contributionDays") or []
@@ -279,7 +314,7 @@ def build_svg(user):
                 m_key = days[0]["date"][:7]
                 if m_key not in seen_months and w_idx < len(show_weeks) - 2:
                     seen_months.add(m_key)
-                    parts.append(f'<text x="{wx}" y="464" fill="#71717a" font-family="ui-monospace, monospace" font-size="10">{month_names[m_num]}</text>')
+                    parts.append(f'<text x="{wx}" y="460" class="px" fill="#71717a" font-size="10">{month_names[m_num]}</text>')
             except Exception:
                 pass
         for d in days:
@@ -287,7 +322,7 @@ def build_svg(user):
             wd = int(d.get("weekday") or 0)
             wy = hm_y0 + wd * (hm_sz + hm_gap)
             if cnt == 0:
-                c = "#141417"
+                c = "#16161a"
             elif cnt <= 2:
                 c = "#7f1d1d"
             elif cnt <= 5:
@@ -296,15 +331,24 @@ def build_svg(user):
                 c = "#ef4444"
             else:
                 c = "#f87171"
-            parts.append(f'<rect x="{wx}" y="{wy}" width="{hm_sz}" height="{hm_sz}" rx="2" fill="{c}"/>')
+            parts.append(f'<rect x="{wx}" y="{wy}" width="{hm_sz}" height="{hm_sz}" rx="1.5" fill="{c}"/>')
+
+    # Highlight box around busiest streak cluster (like the glowing red frame in the video)
+    if best_week_idx >= offset:
+        hw_idx = max(0, min(len(show_weeks) - 5, best_week_idx - offset - 2))
+        hx = hm_x0 + hw_idx * (hm_sz + hm_gap) - 3
+        hy = hm_y0 - 3
+        hw = 5 * (hm_sz + hm_gap) + 3
+        hh = 7 * (hm_sz + hm_gap) + 3
+        parts.append(f'<rect x="{hx}" y="{hy}" width="{hw}" height="{hh}" rx="3" fill="none" stroke="#f87171" stroke-width="1.5"/>')
 
     # Right summary for streak
-    parts.append(f'<text x="760" y="500" fill="#ef4444" font-family="ui-monospace, monospace" font-size="22" font-weight="800">{year_contribs:,}</text>')
-    parts.append('<text x="760" y="518" fill="#71717a" font-family="ui-monospace, monospace" font-size="11">contributions this year</text>')
-    parts.append(f'<text x="760" y="550" fill="#ffffff" font-family="ui-monospace, monospace" font-size="18" font-weight="700">{streak_days} days</text>')
-    parts.append('<text x="760" y="566" fill="#71717a" font-family="ui-monospace, monospace" font-size="11">current streak</text>')
+    parts.append(f'<text x="742" y="498" class="px" fill="#ef4444" font-size="22" font-weight="800">{year_contribs:,}</text>')
+    parts.append('<text x="742" y="516" class="px" fill="#71717a" font-size="11">contributions this year</text>')
+    parts.append(f'<text x="742" y="548" class="px" fill="#ffffff" font-size="18" font-weight="700">{streak_days} days</text>')
+    parts.append('<text x="742" y="564" class="px" fill="#71717a" font-size="11">current streak</text>')
 
-    parts.append(f'<text x="926" y="604" text-anchor="end" fill="#3f3f46" font-family="ui-monospace, monospace" font-size="10">Updated {datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC")}</text>')
+    parts.append(f'<text x="926" y="596" text-anchor="end" class="px" fill="#27272a" font-size="9">Updated {datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")}</text>')
     parts.append('</svg>')
     return "\n".join(parts)
 
@@ -314,4 +358,4 @@ if __name__ == "__main__":
     svg_out = build_svg(user_data)
     with open("profile-dashboard.svg", "w", encoding="utf-8") as f:
         f.write(svg_out)
-    print("Generated profile-dashboard.svg successfully!")
+    print("Generated exact video-style profile-dashboard.svg!")
