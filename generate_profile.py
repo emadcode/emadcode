@@ -240,9 +240,12 @@ def build_hero_about_svg(user):
         f'<rect width="{W}" height="{H}" fill="#000000"/>',
         avatar_mosaic,
         pixel_name,
-        '<text x="312" y="150" class="px" fill="#e4e4e7" font-size="14">Full-stack web developer building modern apps &amp; bots</text>',
-        '<rect x="312" y="164" width="7" height="7" rx="1" fill="#ef4444"/>',
-        '<text x="326" y="172" class="px" fill="#71717a" font-size="12">Egypt</text>',
+        '<text x="312" y="138" class="px" fill="#e4e4e7" font-size="14" font-weight="600">Full-Stack Web Developer &amp; Automation Architect</text>',
+        '<rect x="312" y="153" width="7" height="7" rx="1" fill="#ef4444"/>',
+        '<text x="326" y="161" class="px" fill="#a1a1aa" font-size="12">Egypt  •  Building scalable web apps, bots &amp; APIs</text>',
+        '<rect x="312" y="176" width="236" height="24" rx="6" fill="#0d1912" stroke="#22c55e" stroke-width="1"/>',
+        '<circle cx="326" cy="188" r="3.5" fill="#22c55e" class="blink"/>',
+        '<text x="338" y="192" class="px" fill="#86efac" font-size="11" font-weight="700">AVAILABLE FOR PROJECTS</text>',
         '<rect x="30" y="218" width="900" height="256" rx="10" fill="#050505" stroke="#18181b" stroke-width="1"/>',
         '<rect x="50" y="236" width="9" height="9" rx="1.5" fill="#ef4444" class="blink"/>',
         '<text x="66" y="245" class="px" fill="#e4e4e7" font-size="14" font-weight="700">about</text>',
@@ -386,7 +389,17 @@ def build_stack_stats_svg(user):
 
 
 def build_projects_footer_svg(user):
-    repos = ((user.get("repositories") or {}).get("nodes") or [])[:4]
+    all_repos = (user.get("repositories") or {}).get("nodes") or []
+    fallbacks = {
+        "SmartServicesBot": "Automated Telegram commerce bot & full-stack SaaS admin dashboard.",
+    }
+    def _repo_score(r):
+        nm = r.get("name") or ""
+        if nm == USERNAME or nm.endswith("-Data"):
+            return (-999, 0)
+        desc = (r.get("description") or fallbacks.get(nm) or "").strip()
+        return (int(r.get("stargazerCount") or 0) * 10 + (5 if desc else 0) + (3 if nm in ("SmartServicesBot", "portfolio", "LaRose.js", "noor-al-quran", "DeepVision") else 0), len(desc))
+    repos = sorted([r for r in all_repos if (r.get("name") or "") != USERNAME and not (r.get("name") or "").endswith("-Data")], key=_repo_score, reverse=True)[:4]
     cc = user.get("contributionsCollection") or {}
     year_contribs = int((cc.get("contributionCalendar") or {}).get("totalContributions") or 0)
 
@@ -406,7 +419,8 @@ def build_projects_footer_svg(user):
         rx = 36 + col_i * 452
         ry = 44 + row_i * 124
         rname = (r.get("name") or "project")[:28]
-        rdesc = (r.get("description") or "Full-stack project & automation repository.")[:56]
+        raw_d = (r.get("description") or fallbacks.get(r.get("name") or "") or "Full-stack project & automation repository.").replace("**", "").strip()
+        rdesc = (raw_d[:54] + "...") if len(raw_d) > 54 else raw_d
         plang = ((r.get("primaryLanguage") or {}).get("name")) or "Code"
         stars = int(r.get("stargazerCount") or 0)
         parts.append(f'<rect x="{rx}" y="{ry}" width="436" height="110" rx="8" fill="#050505" stroke="#18181b" stroke-width="1"/>')
@@ -419,7 +433,8 @@ def build_projects_footer_svg(user):
         parts.append(f'<text x="{rx+18}" y="{ry+54}" class="px" fill="#a1a1aa" font-size="12">{esc(rdesc)}</text>')
         parts.append(f'<circle cx="{rx+22}" cy="{ry+86}" r="4.5" fill="#ef4444"/>')
         parts.append(f'<text x="{rx+34}" y="{ry+90}" class="px" fill="#e4e4e7" font-size="11.5">{esc(plang)}</text>')
-        parts.append(f'<text x="{rx+418}" y="{ry+90}" text-anchor="end" class="px" fill="#71717a" font-size="11">★ {stars}</text>')
+        forks = int(r.get("forkCount") or 0)
+        parts.append(f'<text x="{rx+418}" y="{ry+90}" text-anchor="end" class="px" fill="#71717a" font-size="11">★ {stars}  ⑂ {forks}</text>')
 
     # Terminal footer: $ git push origin main
     parts.append('<rect x="36" y="304" width="888" height="92" rx="8" fill="#050505" stroke="#18181b" stroke-width="1"/>')
