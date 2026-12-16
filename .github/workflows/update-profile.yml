@@ -1,0 +1,32 @@
+name: Update GitHub Profile Dashboard
+
+on:
+  schedule:
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-dashboard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate Profile Dashboard SVG
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USERNAME: emadcode
+        run: python generate_profile.py
+      - name: Commit & Push Updated SVG
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add profile-dashboard.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: refresh GitHub profile dashboard"
+            git push
+          fi

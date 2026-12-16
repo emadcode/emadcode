@@ -1,34 +1,14 @@
-## Hi 👋 I'm Emad
+<div align="center">
 
-I'm a **Web Developer from Egypt 🇪🇬**  
-Passionate about computers and learning new technologies since childhood.  
-Coffee lover ☕ — it’s my favorite drink and my daily coding fuel.
+<img src="./profile-dashboard.svg" alt="Emad Coder GitHub Dashboard" width="100%" />
 
----
+<br/><br/>
 
-### 🚀 Tech Stack
-- **Frontend:** HTML, CSS, JavaScript, React, Bootstrap  
-- **Backend:** Node.js  
-- **Languages:** JavaScript, TypeScript, Python, C#  
-- **Database:** MySQL  
-- **Tools:** Git, GitHub, VS Code, NPM, Linux  
+<a href="https://www.instagram.com/emadabdelhailm1/">
+  <img src="https://img.shields.io/badge/Instagram-@emadabdelhailm1-ef4444?style=for-the-badge&logo=instagram&logoColor=white&labelColor=0a0a0a" alt="Instagram" />
+</a>
+<a href="https://www.linkedin.com/in/emad-abdel-halim-">
+  <img src="https://img.shields.io/badge/LinkedIn-Emad_Abdel_Halim-dc2626?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=0a0a0a" alt="LinkedIn" />
+</a>
 
----
-
-### 📌 What I Do
-- Build responsive and modern web applications  
-- Write clean, maintainable code  
-- Learn new technologies continuously  
-- Work on personal and freelance projects  
-
----
-
-### 🌐 Connect with Me
-- 📸 Instagram: [@emadabdelhailm1](https://www.instagram.com/emadabdelhailm1/)
-- 💼 LinkedIn: [Emad Abdel Halim](https://www.linkedin.com/in/emad-abdel-halim-)
-
----
-
----
-
-⭐ Feel free to check my repositories and connect with me!
+</div>
