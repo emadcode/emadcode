@@ -166,13 +166,13 @@
 <rect x="700" y="332" width="13" height="13" rx="1.5" fill="#52525b" style="opacity:0;animation:pxIn 0.25s ease forwards 0.92s, pxWave 3.4s ease-in-out infinite 2.06s"/>
 <rect x="732" y="194" width="10" height="10" rx="1.5" fill="#ef4444"/>
 <text x="750" y="204" class="px" fill="#e4e4e7" font-size="13">Python</text>
-<text x="924" y="204" text-anchor="end" class="px" fill="#71717a" font-size="13">59.7%</text>
+<text x="924" y="204" text-anchor="end" class="px" fill="#71717a" font-size="13">59.8%</text>
 <rect x="732" y="222" width="10" height="10" rx="1.5" fill="#f5f5f5"/>
 <text x="750" y="232" class="px" fill="#e4e4e7" font-size="13">JavaScript</text>
-<text x="924" y="232" text-anchor="end" class="px" fill="#71717a" font-size="13">28.2%</text>
+<text x="924" y="232" text-anchor="end" class="px" fill="#71717a" font-size="13">28.1%</text>
 <rect x="732" y="250" width="10" height="10" rx="1.5" fill="#dc2626"/>
 <text x="750" y="260" class="px" fill="#e4e4e7" font-size="13">HTML</text>
-<text x="924" y="260" text-anchor="end" class="px" fill="#71717a" font-size="13">7.7%</text>
+<text x="924" y="260" text-anchor="end" class="px" fill="#71717a" font-size="13">7.6%</text>
 <rect x="732" y="278" width="10" height="10" rx="1.5" fill="#991b1b"/>
 <text x="750" y="288" class="px" fill="#e4e4e7" font-size="13">CSS</text>
 <text x="924" y="288" text-anchor="end" class="px" fill="#71717a" font-size="13">3.2%</text>
